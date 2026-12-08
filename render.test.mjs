@@ -158,3 +158,24 @@ test("providers without reports stay visible as n/a", () => {
 	assert.match(row, /CX n\/a/);
 	assert.match(row, / - /);
 });
+
+test("built-in provider labels cover every OMP quota provider", () => {
+	const lim = {
+		id: "5h",
+		label: "5h limit",
+		window: { id: "5h" },
+		amount: { used: 10, usedFraction: 0.1, unit: "percent" },
+		scope: {},
+	};
+	const label = provider => plain(renderQuotaRows(reportGroups([{ provider, limits: [lim] }]), 40)[0]);
+	for (const [provider, expected] of [
+		["kimi-code-global", "KG"],
+		["github-copilot", "GH"],
+		["opencode-zen", "ZN"],
+		["zai", "ZA"],
+		["kiro", "KI"],
+	]) {
+		assert.match(label(provider), new RegExp(expected));
+	}
+	assert.match(label("some-custom"), /somecu/);
+});

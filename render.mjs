@@ -7,10 +7,30 @@ const WHITE_FG = "38;2;255;255;255";
 const SGR = /\x1b\[[0-9;]*m/g;
 
 const PROVIDER_LABELS = {
-	"openai-codex": "CX",
+	"alibaba-token-plan": "AL",
 	anthropic: "CL",
+	"charm-hyper": "CH",
+	"cline-pass": "CP",
+	commandcode: "CC",
+	cursor: "CU",
+	devin: "DV",
+	"factory-droid": "FD",
+	"github-copilot": "GH",
+	"kimi-code": "KM",
+	"kimi-code-global": "KG",
+	kiro: "KI",
+	"minimax-code": "MM",
+	"muse-code": "MU",
+	ollama: "OL",
+	"ollama-cloud": "OC",
+	"openai-codex": "CX",
 	"opencode-go": "GO",
-	"opencode-zen": "GO",
+	"opencode-zen": "ZN",
+	synthetic: "SY",
+	umans: "UM",
+	venice: "VE",
+	"xai-oauth": "XA",
+	zai: "ZA",
 };
 
 const plain = text => text.replace(SGR, "");

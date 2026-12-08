@@ -71,7 +71,7 @@ Restart OMP (or let extension reload) to pick up the installed copy. There is no
 - Renderer invariants:
   - Bar is exactly 5 cells: percent centered, first `round(clamp(used)*5)` cells filled `#245ca6`, rest `#424751`, white text, SGR reset after every cell.
   - Unknown usage renders `-` with an empty bar; values >100% keep their text (e.g. `125%`) but fill fully.
-  - Group label is bold (`\x1b[1m…\x1b[22m`), provider label map `openai-codex→CX`, `anthropic→CL`, `opencode-go`/`opencode-zen→GO`, else sanitized ASCII id ≤6 chars.
+  - Group label is bold (`\x1b[1m…\x1b[22m`), provider label map covers every OMP quota provider (`CX`, `CL`, `GO`, `ZN`, `KM`, `GH`, `CU`, `ZA`, `KI`, `AL`, …); unknown ids fall back to a sanitized ASCII id ≤6 chars.
   - External labels: printable ASCII only, window labels trimmed to 8 chars with `~`.
   - Width is measured on SGR-stripped text; never slice raw SGR strings.
   - Pass `now` explicitly in tests; never read `Date.now()` inside test-facing helpers when a clock argument exists.
